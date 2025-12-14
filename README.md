@@ -1,50 +1,47 @@
-# Welcome to your Expo app 👋
+# Pokedex (Expo + React Native)
+A simple Pokédex app built with Expo + React Native using `expo-router` (file-based routing). It fetches Pokémon data from the public PokeAPI.
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+## Features
+- List the first 20 Pokémon (name, primary type, front/back sprites)
+- Tap a Pokémon to open a details screen (sheet / formSheet presentation)
 
-## Get started
+## Screens / routes
+- `app/index.tsx`: Home screen that fetches and renders the Pokémon list
+- `app/details.tsx`: Details screen (currently shows the Pokémon name from the route param)
+- `app/_layout.tsx`: Stack navigation setup
 
-1. Install dependencies
+## Tech stack
+- Expo SDK (see `package.json`)
+- React Native + React
+- `expo-router` for navigation
 
-   ```bash
-   npm install
-   ```
+## Getting started
+### Prerequisites
+- Node.js + npm
+- Xcode (for iOS Simulator) and/or Android Studio (for Android Emulator), or Expo Go on a physical device
 
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
+### Install
 ```bash
-npm run reset-project
+npm install
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+### Run
+```bash
+npm run start
+```
 
-## Learn more
+Convenience scripts:
+```bash
+npm run ios
+npm run android
+npm run web
+```
 
-To learn more about developing your project with Expo, look at the following resources:
+### Lint
+```bash
+npm run lint
+```
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+## Notes
+- Data comes from PokeAPI (`https://pokeapi.co/`). The home screen fetches the list endpoint and then fetches per-Pokémon details to get sprites and types.
+- If you want more Pokémon, update the `limit` query param in `app/index.tsx`.
